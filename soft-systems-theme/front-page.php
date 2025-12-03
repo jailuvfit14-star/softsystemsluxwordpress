@@ -73,6 +73,65 @@ get_header();
         </div>
     </section>
 
+    <!-- Soil States Section -->
+    <section class="soil-states-section section-small">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow"><?php esc_html_e( 'Somatic Framework', 'soft-systems' ); ?></p>
+                <h2 class="section-title"><?php esc_html_e( 'The 5 Soil States', 'soft-systems' ); ?></h2>
+                <p class="section-subtitle"><?php esc_html_e( 'A diagnostic map for how your nervous system is tending the garden of your body.', 'soft-systems' ); ?></p>
+            </div>
+
+            <?php
+            $soil_states = array(
+                array(
+                    'title'       => __( 'Bare Earth', 'soft-systems' ),
+                    'phase'       => __( 'Menstrual Reset', 'soft-systems' ),
+                    'keywords'    => __( 'Depletion • Numbness • Silence', 'soft-systems' ),
+                    'description' => __( 'When burnout has stripped the soil, Root Weaver medicine invites ritual rest, mineral-rich herbs, and deep listening.', 'soft-systems' ),
+                ),
+                array(
+                    'title'       => __( 'Sprouting Soil', 'soft-systems' ),
+                    'phase'       => __( 'Follicular Momentum', 'soft-systems' ),
+                    'keywords'    => __( 'Hope • Planning • Buoyancy', 'soft-systems' ),
+                    'description' => __( 'A gentle return of energy. Sprout Initiator protocols weave nutrition, breathwork, and micro wins.', 'soft-systems' ),
+                ),
+                array(
+                    'title'       => __( 'Wild Bloom', 'soft-systems' ),
+                    'phase'       => __( 'Ovulation Radiance', 'soft-systems' ),
+                    'keywords'    => __( 'Visibility • Magnetism • Expression', 'soft-systems' ),
+                    'description' => __( 'Flower Creator season amplifies voice and community. Channel the creative surge into lush, soul-led work.', 'soft-systems' ),
+                ),
+                array(
+                    'title'       => __( 'Gathered Grove', 'soft-systems' ),
+                    'phase'       => __( 'Luteal Stewardship', 'soft-systems' ),
+                    'keywords'    => __( 'Discernment • Boundaries • Refinement', 'soft-systems' ),
+                    'description' => __( 'Harvest Keeper energy clarifies priorities, tidies loose threads, and grounds projects through devotional routines.', 'soft-systems' ),
+                ),
+                array(
+                    'title'       => __( 'Mycelial Richness', 'soft-systems' ),
+                    'phase'       => __( 'Inter-phase Integration', 'soft-systems' ),
+                    'keywords'    => __( 'Repair • Interconnection • Ancestors', 'soft-systems' ),
+                    'description' => __( 'The unseen web that nourishes every cycle. Compost limiting beliefs through shadow work and somatic tending.', 'soft-systems' ),
+                ),
+            );
+            ?>
+
+            <div class="soil-grid">
+                <?php foreach ( $soil_states as $state ) : ?>
+                    <article class="soil-card">
+                        <div class="soil-card-inner">
+                            <p class="soil-phase"><?php echo esc_html( $state['phase'] ); ?></p>
+                            <h3 class="soil-title"><?php echo esc_html( $state['title'] ); ?></h3>
+                            <p class="soil-mood"><?php echo esc_html( $state['keywords'] ); ?></p>
+                            <p class="soil-description"><?php echo esc_html( $state['description'] ); ?></p>
+                        </div>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </section>
+
     <!-- Featured Articles Section -->
     <section class="featured-articles section">
         <div class="container">
@@ -172,6 +231,52 @@ get_header();
         </div>
     </section>
 
+    <!-- Root Wounds Section -->
+    <section class="root-wounds-section section-small">
+        <div class="container-wide">
+            <div class="section-header">
+                <p class="section-eyebrow"><?php esc_html_e( 'Shadow Work', 'soft-systems' ); ?></p>
+                <h2 class="section-title"><?php esc_html_e( '15 Root Wounds', 'soft-systems' ); ?></h2>
+                <p class="section-subtitle"><?php esc_html_e( 'Name the pattern to re-pattern. These wounds trace the stress signatures we metabolize inside the Soft Systems method.', 'soft-systems' ); ?></p>
+            </div>
+
+            <?php
+            $root_wounds = array(
+                array( 'name' => __( 'Overgiving Spirals', 'soft-systems' ), 'pillar' => __( 'Self Care', 'soft-systems' ) ),
+                array( 'name' => __( 'Productivity Armor', 'soft-systems' ), 'pillar' => __( 'Business', 'soft-systems' ) ),
+                array( 'name' => __( 'Silenced Voice', 'soft-systems' ), 'pillar' => __( 'Breathwork', 'soft-systems' ) ),
+                array( 'name' => __( 'Sacred Rage Freeze', 'soft-systems' ), 'pillar' => __( 'Movement', 'soft-systems' ) ),
+                array( 'name' => __( 'Pleasure Guilt', 'soft-systems' ), 'pillar' => __( 'Meditation', 'soft-systems' ) ),
+                array( 'name' => __( 'Ancestral Scarcity', 'soft-systems' ), 'pillar' => __( 'Business', 'soft-systems' ) ),
+                array( 'name' => __( 'Detached Womb', 'soft-systems' ), 'pillar' => __( 'Herbal', 'soft-systems' ) ),
+                array( 'name' => __( 'Inflamed Boundaries', 'soft-systems' ), 'pillar' => __( 'Nutrition', 'soft-systems' ) ),
+                array( 'name' => __( 'Hyper Independence', 'soft-systems' ), 'pillar' => __( 'Self Care', 'soft-systems' ) ),
+                array( 'name' => __( 'Creative Exhaustion', 'soft-systems' ), 'pillar' => __( 'Movement', 'soft-systems' ) ),
+                array( 'name' => __( 'Visibility Tremors', 'soft-systems' ), 'pillar' => __( 'Breathwork', 'soft-systems' ) ),
+                array( 'name' => __( 'Intuition Numbing', 'soft-systems' ), 'pillar' => __( 'Meditation', 'soft-systems' ) ),
+                array( 'name' => __( 'Cycle Shame', 'soft-systems' ), 'pillar' => __( 'Herbal', 'soft-systems' ) ),
+                array( 'name' => __( 'Rest Resistance', 'soft-systems' ), 'pillar' => __( 'Self Care', 'soft-systems' ) ),
+                array( 'name' => __( 'Trust Erosion', 'soft-systems' ), 'pillar' => __( 'Business', 'soft-systems' ) ),
+            );
+
+            $root_wound_columns = array_chunk( $root_wounds, 5 );
+            ?>
+
+            <div class="root-wounds-wrapper">
+                <?php foreach ( $root_wound_columns as $column ) : ?>
+                    <ul class="root-wounds-list">
+                        <?php foreach ( $column as $wound ) : ?>
+                            <li class="root-wound-item">
+                                <span class="root-wound-name"><?php echo esc_html( $wound['name'] ); ?></span>
+                                <span class="root-wound-pillar"><?php echo esc_html( $wound['pillar'] ); ?></span>
+                            </li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </section>
+
     <!-- Quiz CTA Section -->
     <section class="quiz-cta-section">
         <div class="container">
@@ -183,6 +288,60 @@ get_header();
                 <a href="<?php echo esc_url( home_url( '/quizzes' ) ); ?>" class="btn btn-primary">
                     <?php esc_html_e( 'Take The Quiz', 'soft-systems' ); ?>
                 </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pillars Section -->
+    <section class="pillars-section section">
+        <div class="container">
+            <div class="section-header">
+                <p class="section-eyebrow"><?php esc_html_e( 'The Method', 'soft-systems' ); ?></p>
+                <h2 class="section-title"><?php esc_html_e( '7 Pillars of Soft Systems', 'soft-systems' ); ?></h2>
+                <p class="section-subtitle"><?php esc_html_e( 'An editorial blend of ancient womb care and modern nervous system science.', 'soft-systems' ); ?></p>
+            </div>
+
+            <?php
+            $pillars = array(
+                array(
+                    'title'       => __( 'Herbal', 'soft-systems' ),
+                    'description' => __( 'Botanical allies, womb steaming, and tonics that remineralize depleted systems.', 'soft-systems' ),
+                ),
+                array(
+                    'title'       => __( 'Nutrition', 'soft-systems' ),
+                    'description' => __( 'Cycle-synced nourishment, blood-building meals, and rhythm-supporting rituals.', 'soft-systems' ),
+                ),
+                array(
+                    'title'       => __( 'Movement', 'soft-systems' ),
+                    'description' => __( 'Phase-specific somatics, fascia release, and sensual choreography.', 'soft-systems' ),
+                ),
+                array(
+                    'title'       => __( 'Self Care', 'soft-systems' ),
+                    'description' => __( 'Lavish rest practices, boundary work, and nervous system repair.', 'soft-systems' ),
+                ),
+                array(
+                    'title'       => __( 'Breathwork', 'soft-systems' ),
+                    'description' => __( 'Patterned breath journeys to metabolize emotion and awaken voice.', 'soft-systems' ),
+                ),
+                array(
+                    'title'       => __( 'Meditation', 'soft-systems' ),
+                    'description' => __( 'Devotional altar time and visualization for rewiring inner narratives.', 'soft-systems' ),
+                ),
+                array(
+                    'title'       => __( 'Business', 'soft-systems' ),
+                    'description' => __( 'Cycle-informed launches, regenerative scheduling, and sustainable leadership.', 'soft-systems' ),
+                ),
+            );
+            ?>
+
+            <div class="pillars-grid">
+                <?php foreach ( $pillars as $index => $pillar ) : ?>
+                    <article class="pillar-card">
+                        <span class="pillar-number"><?php echo esc_html( sprintf( '%02d', $index + 1 ) ); ?></span>
+                        <h3 class="pillar-title"><?php echo esc_html( $pillar['title'] ); ?></h3>
+                        <p class="pillar-description"><?php echo esc_html( $pillar['description'] ); ?></p>
+                    </article>
+                <?php endforeach; ?>
             </div>
         </div>
     </section>
