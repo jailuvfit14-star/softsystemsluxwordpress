@@ -352,6 +352,15 @@ img {
     margin-bottom: var(--spacing-lg);
 }
 
+.section-eyebrow {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-gold);
+    margin-bottom: var(--spacing-xs);
+}
+
 .section-title {
     font-size: 3rem;
     color: var(--color-plum);
@@ -454,6 +463,81 @@ img {
 .archetype-description {
     font-size: 0.95rem;
     line-height: 1.7;
+    color: var(--color-text-light);
+}
+
+/* ==========================================================================
+   SOIL STATES
+   ========================================================================== */
+
+.soil-states-section {
+    background-color: var(--color-cream);
+}
+
+.soil-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+.soil-card {
+    background: var(--color-white);
+    border: 1px solid rgba(74, 32, 64, 0.08);
+    padding: var(--spacing-md);
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.soil-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(212, 168, 87, 0.4);
+    opacity: 0;
+    pointer-events: none;
+    transition: var(--transition);
+}
+
+.soil-card-inner {
+    position: relative;
+    z-index: 1;
+}
+
+.soil-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+.soil-card:hover::after {
+    opacity: 1;
+}
+
+.soil-phase {
+    font-family: var(--font-subheading);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--color-text-light);
+    margin-bottom: var(--spacing-xs);
+}
+
+.soil-title {
+    font-size: 1.6rem;
+    margin-bottom: var(--spacing-xs);
+}
+
+.soil-mood {
+    font-family: var(--font-subheading);
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--color-plum);
+    margin-bottom: var(--spacing-sm);
+}
+
+.soil-description {
+    font-size: 0.95rem;
     color: var(--color-text-light);
 }
 
@@ -656,6 +740,97 @@ img {
 .newsletter-submit:hover {
     background-color: var(--color-gold);
     color: var(--color-plum);
+}
+
+/* ==========================================================================
+   ROOT WOUNDS
+   ========================================================================== */
+
+.root-wounds-section {
+    background-color: var(--color-white);
+}
+
+.root-wounds-wrapper {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--spacing-md);
+    border-top: 1px solid rgba(74, 32, 64, 0.1);
+    border-bottom: 1px solid rgba(74, 32, 64, 0.1);
+    padding: var(--spacing-md) 0;
+}
+
+.root-wounds-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.root-wound-item {
+    display: flex;
+    flex-direction: column;
+    padding: var(--spacing-sm) 0;
+    border-bottom: 1px solid rgba(74, 32, 64, 0.08);
+}
+
+.root-wound-item:last-child {
+    border-bottom: none;
+}
+
+.root-wound-name {
+    font-family: var(--font-subheading);
+    font-size: 1rem;
+    color: var(--color-plum);
+}
+
+.root-wound-pillar {
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--color-text-light);
+}
+
+/* ==========================================================================
+   PILLARS GRID
+   ========================================================================== */
+
+.pillars-section {
+    background-color: var(--color-cream);
+}
+
+.pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+}
+
+.pillar-card {
+    background-color: var(--color-white);
+    padding: var(--spacing-md);
+    border: 1px solid rgba(74, 32, 64, 0.08);
+    min-height: 230px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+    position: relative;
+}
+
+.pillar-number {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    letter-spacing: 4px;
+    color: var(--color-gold);
+}
+
+.pillar-title {
+    font-size: 1.4rem;
+    margin: 0;
+}
+
+.pillar-description {
+    font-size: 0.95rem;
+    color: var(--color-text-light);
+    line-height: 1.7;
 }
 
 /* ==========================================================================
@@ -972,7 +1147,13 @@ img {
 
     /* Grids */
     .archetypes-grid,
-    .articles-grid {
+    .articles-grid,
+    .soil-grid,
+    .pillars-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .root-wounds-wrapper {
         grid-template-columns: 1fr;
     }
 
