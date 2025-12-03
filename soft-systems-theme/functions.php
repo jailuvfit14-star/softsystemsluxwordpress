@@ -353,6 +353,31 @@ function soft_systems_get_phase_icon( $phase_slug ) {
 }
 
 /**
+ * Enable preview support for posts and pages
+ */
+function soft_systems_enable_preview( $query ) {
+    if ( ! is_admin() && $query->is_main_query() && isset( $_GET['preview'] ) && $_GET['preview'] === 'true' ) {
+        $query->set( 'post_status', array( 'publish', 'draft', 'pending', 'future' ) );
+    }
+    return $query;
+}
+add_action( 'pre_get_posts', 'soft_systems_enable_preview' );
+
+/**
+ * Show the latest revision for preview
+ */
+function soft_systems_preview_filter( $null, $post_id ) {
+    if ( isset( $_GET['preview'] ) && $_GET['preview'] === 'true' && current_user_can( 'edit_post', $post_id ) ) {
+        $preview = wp_get_post_autosave( $post_id );
+        if ( is_object( $preview ) ) {
+            return $preview;
+        }
+    }
+    return $null;
+}
+add_filter( 'the_preview', 'soft_systems_preview_filter', 10, 2 );
+
+/**
  * Custom template tags for this theme
  */
 

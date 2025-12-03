@@ -6,6 +6,21 @@
  */
 
 get_header();
+
+// Handle preview mode
+if ( is_preview() ) {
+    $post_id = get_the_ID();
+    if ( isset( $_GET['preview_id'] ) && $_GET['preview_id'] != $post_id ) {
+        $post_id = absint( $_GET['preview_id'] );
+    }
+
+    // Check for autosave
+    $preview = wp_get_post_autosave( $post_id );
+    if ( is_object( $preview ) ) {
+        $GLOBALS['post'] = $preview;
+        setup_postdata( $preview );
+    }
+}
 ?>
 
 <?php
